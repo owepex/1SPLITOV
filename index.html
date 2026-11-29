@@ -128,6 +128,7 @@ h2{font-size:22px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo" onclick="showPage('home')" role="button" tabindex="0"
  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('home')}">
@@ -140,32 +141,39 @@ h2{font-size:22px}
 </header>
 
 <main>
+
+<!-- ГЛАВНОЕ МЕНЮ -->
 <section id="home" class="page active">
  <div class="menu-intro">
   <small>1 SPLIT STORE</small>
   <h1>Техника Apple.<br>Без лишнего.</h1>
   <p>Выбирай устройство и оформляй заказ онлайн.</p>
  </div>
+
  <h2>Выбери каталог</h2>
  <div class="category-grid">
   <button class="category-card" onclick="showPage('catalog')">
    <div class="category-art">
     <img src="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-color-lineup-250909_inline.jpg.large.jpg" alt="iPhone">
    </div>
-   <h3>iPhone</h3><p>Смартфоны Apple</p>
+   <h3>iPhone</h3>
+   <p>Смартфоны Apple</p>
    <span class="category-link">Открыть каталог →</span>
   </button>
+
   <button class="category-card" onclick="showPage('watchCatalog')">
    <div class="category-art">
     <img src="https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-hero-250909_big.jpg.large.jpg" alt="Apple Watch">
    </div>
-   <h3>Apple Watch</h3><p>Умные часы Apple</p>
+   <h3>Apple Watch</h3>
+   <p>Умные часы Apple</p>
    <span class="category-link">Открыть каталог →</span>
   </button>
  </div>
  <p class="menu-note">Выбери категорию, чтобы посмотреть доступные модели и цены.</p>
 </section>
 
+<!-- КАТАЛОГ IPHONE -->
 <section id="catalog" class="page">
  <button class="back" onclick="showPage('home')">← Главное меню</button>
  <div class="hero">
@@ -177,6 +185,7 @@ h2{font-size:22px}
  <input id="search" class="search" placeholder="Поиск iPhone..." oninput="renderProducts()">
  <div class="filters">
   <button class="chip active" onclick="setFilter('Все',this)">Все</button>
+  <button class="chip" onclick="setFilter('Duo',this)">Duo</button>
   <button class="chip" onclick="setFilter('18',this)">iPhone 18</button>
   <button class="chip" onclick="setFilter('Air',this)">Air</button>
   <button class="chip" onclick="setFilter('17',this)">iPhone 17</button>
@@ -187,6 +196,7 @@ h2{font-size:22px}
  <div id="products" class="products"></div>
 </section>
 
+<!-- КАТАЛОГ APPLE WATCH -->
 <section id="watchCatalog" class="page">
  <button class="back" onclick="showPage('home')">← Главное меню</button>
  <div class="watch-hero">
@@ -228,8 +238,10 @@ h2{font-size:22px}
   <select id="city"></select>
   <div class="option-title">Пункт выдачи</div>
   <select id="pickup">
-   <option>Пункт выдачи №1</option><option>Пункт выдачи №2</option>
-   <option>Пункт выдачи №3</option><option>Пункт выдачи №4</option>
+   <option>Пункт выдачи №1</option>
+   <option>Пункт выдачи №2</option>
+   <option>Пункт выдачи №3</option>
+   <option>Пункт выдачи №4</option>
   </select>
  </div>
  <div class="panel">
@@ -252,6 +264,7 @@ h2{font-size:22px}
 
 <script>
 /* ФОТО IPHONE */
+const duoImage="https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg";
 const base18pro="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg";
 const air="https://www.apple.com/newsroom/images/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/article/Apple-iPhone-Air-color-lineup-250909_big.jpg.large.jpg";
 const base17="https://www.apple.com/newsroom/images/2025/09/apple-debuts-iphone-17/article/Apple-iPhone-17-hero-250909_inline.jpg.large.jpg";
@@ -265,6 +278,7 @@ const base14="https://www.apple.com/newsroom/images/product/iphone/standard/Appl
 
 /* ДАННЫЕ IPHONE */
 const productsData=[
+ {id:33,name:"iPhone Duo",price:82000,image:duoImage,colors:[["Звёздный белый","#e9e7df"],["Ночное небо","#252b36"]],memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
  {id:13,name:"iPhone 18 Pro",price:50000,image:base18pro,colors:[["Бордовый","#642b3b"],["Чёрный","#252525"],["Серебристый","#c8cbd0"],["Ледниковый","#a8c8d8"]],memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
  {id:14,name:"iPhone 18 Pro Max",price:68000,image:base18pro,colors:[["Бордовый","#642b3b"],["Чёрный","#252525"],["Серебристый","#c8cbd0"],["Ледниковый","#a8c8d8"]],memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
  {id:15,name:"iPhone Air",price:33000,image:air,colors:[["Голубой","#8dbbd7"],["Светлое золото","#d8c6a0"],["Белый облачный","#e5e5e5"],["Чёрный космос","#252525"]],memories:["256 ГБ","512 ГБ","1 ТБ"]},
@@ -336,7 +350,7 @@ function colorName(p){return selectedColor[p.id]||p.colors[0][0]}
 function memoryName(p){return selectedMemory[p.id]||p.memories[0]}
 function money(n){return n.toLocaleString("ru-RU")+" ₽"}
 
-/* НОВАЯ СИСТЕМА ЦЕНЫ ЗА ПАМЯТЬ */
+/* ЦЕНА С УЧЁТОМ ПАМЯТИ */
 function getProductPrice(p,memory){
  if(!p)return 0;
  if(p.type==="watch")return p.price;
@@ -424,7 +438,7 @@ function renderDetail(){
  <div class="detail">
   <div class="detail-image ${isWatch?"watch-photo":""}">${imageHTML(p)}</div>
   <h2>${p.name}</h2>
-  <div class="muted">${isWatch?"Умные часы Apple":"Смартфон Apple"}</div>
+  <div class="muted">${isWatch?"Умные часы Apple":p.id===33?"Складной смартфон Apple":"Смартфон Apple"}</div>
   <div class="option-title">Цвет: ${c}</div>
   <div class="colors">
    ${p.colors.map(x=>`
