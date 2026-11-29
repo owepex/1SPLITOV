@@ -110,16 +110,17 @@ h2{font-size:22px}
 .category-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
 .category-link{font-size:12px;font-weight:800;color:var(--green)}
 .menu-note{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.5}
-.watch-hero{
+.watch-hero,.android-hero{
  padding:22px 19px;border-radius:22px;
  background:linear-gradient(120deg,#263d59,#101c30);
  border:1px solid #385575;margin-bottom:20px
 }
-.watch-hero small{color:#9bcaff;letter-spacing:2px;font-weight:bold}
-.watch-hero h1{font-size:29px;margin:10px 0 7px}
-.watch-hero p{font-size:13px;color:var(--muted);margin:0}
+.watch-hero small,.android-hero small{color:#9bcaff;letter-spacing:2px;font-weight:bold}
+.watch-hero h1,.android-hero h1{font-size:29px;margin:10px 0 7px}
+.watch-hero p,.android-hero p{font-size:13px;color:var(--muted);margin:0}
 .watch-photo{background:#f4f4f4}
 .watch-photo img{mix-blend-mode:multiply}
+.android-photo{background:#101820}
 @media(min-width:700px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
  .product-photo{height:240px}
@@ -146,7 +147,7 @@ h2{font-size:22px}
 <section id="home" class="page active">
  <div class="menu-intro">
   <small>1 SPLIT STORE</small>
-  <h1>Техника Apple.<br>Без лишнего.</h1>
+  <h1>Техника.<br>Без лишнего.</h1>
   <p>Выбирай устройство и оформляй заказ онлайн.</p>
  </div>
 
@@ -167,6 +168,15 @@ h2{font-size:22px}
    </div>
    <h3>Apple Watch</h3>
    <p>Умные часы Apple</p>
+   <span class="category-link">Открыть каталог →</span>
+  </button>
+
+  <button class="category-card" onclick="showPage('androidCatalog')">
+   <div class="category-art android-photo">
+    <img src="https://blog.google/products-and-platforms/devices/pixel/10-generations-pixel-history/" alt="Google Pixel">
+   </div>
+   <h3>Android</h3>
+   <p>Смартфоны Google Pixel</p>
    <span class="category-link">Открыть каталог →</span>
   </button>
  </div>
@@ -196,7 +206,7 @@ h2{font-size:22px}
  <div id="products" class="products"></div>
 </section>
 
-<!-- КАТАЛОГ APPLE WATCH -->
+<!-- APPLE WATCH -->
 <section id="watchCatalog" class="page">
  <button class="back" onclick="showPage('home')">← Главное меню</button>
  <div class="watch-hero">
@@ -213,6 +223,34 @@ h2{font-size:22px}
   <button class="chip" onclick="setWatchFilter('SE',this)">SE</button>
  </div>
  <div id="watchProducts" class="products"></div>
+</section>
+
+<!-- ANDROID -->
+<section id="androidCatalog" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
+ <div class="android-hero">
+  <small>1 SPLIT ANDROID</small>
+  <h1>Google Pixel</h1>
+  <p>Смартфоны Google — от первого Pixel до нового поколения.</p>
+ </div>
+ <h2>Каталог Android</h2>
+ <input id="androidSearch" class="search" placeholder="Поиск Google Pixel..." oninput="renderAndroidProducts()">
+ <div class="filters">
+  <button class="chip active" onclick="setAndroidFilter('Все',this)">Все</button>
+  <button class="chip" onclick="setAndroidFilter('11',this)">Pixel 11</button>
+  <button class="chip" onclick="setAndroidFilter('10',this)">Pixel 10</button>
+  <button class="chip" onclick="setAndroidFilter('9',this)">Pixel 9</button>
+  <button class="chip" onclick="setAndroidFilter('8',this)">Pixel 8</button>
+  <button class="chip" onclick="setAndroidFilter('7',this)">Pixel 7</button>
+  <button class="chip" onclick="setAndroidFilter('6',this)">Pixel 6</button>
+  <button class="chip" onclick="setAndroidFilter('5',this)">Pixel 5</button>
+  <button class="chip" onclick="setAndroidFilter('4',this)">Pixel 4</button>
+  <button class="chip" onclick="setAndroidFilter('3',this)">Pixel 3</button>
+  <button class="chip" onclick="setAndroidFilter('2',this)">Pixel 2</button>
+  <button class="chip" onclick="setAndroidFilter('1',this)">Pixel 1</button>
+ </div>
+ <div id="androidProducts" class="products"></div>
+ <p class="notice">Цены рассчитаны как 50% от стартовой розничной цены модели в США. Для старых поколений используется цена на момент выпуска.</p>
 </section>
 
 <section id="detail" class="page">
@@ -322,9 +360,59 @@ const watchProductsData=[
  {id:32,name:"Apple Watch SE",price:6900,image:watchSE3,colors:[["Серый космос","#55565b"],["Серебристый","#c7c7c7"],["Золотой","#c9a58f"]],memories:["40 мм","44 мм"],type:"watch"}
 ];
 
+/* GOOGLE PIXEL — 50% ОТ СТАРТОВОЙ ЦЕНЫ В США */
+const pixelImage="https://blog.google/products-and-platforms/devices/pixel/10-generations-pixel-history/";
+const pixelColors=[
+ ["Обсидиан","#252525"],
+ ["Фарфоровый","#e7e2d9"],
+ ["Зелёный","#718c79"],
+ ["Голубой","#8dbbd7"]
+];
+const androidProductsData=[
+ {id:101,name:"Google Pixel 11",price:36950,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ"],type:"android"},
+ {id:102,name:"Google Pixel 11 Pro",price:45150,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:103,name:"Google Pixel 11 Pro XL",price:53350,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:104,name:"Google Pixel 11 Pro Fold",price:78000,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:105,name:"Google Pixel 10a",price:24600,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:106,name:"Google Pixel 10",price:32800,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ"],type:"android"},
+ {id:107,name:"Google Pixel 10 Pro",price:41000,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:108,name:"Google Pixel 10 Pro XL",price:49200,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:109,name:"Google Pixel 10 Pro Fold",price:73900,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:110,name:"Google Pixel 9a",price:20500,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:111,name:"Google Pixel 9",price:32800,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:112,name:"Google Pixel 9 Pro",price:41000,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:113,name:"Google Pixel 9 Pro XL",price:45100,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:114,name:"Google Pixel 9 Pro Fold",price:73900,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ"],type:"android"},
+ {id:115,name:"Google Pixel 8a",price:20500,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:116,name:"Google Pixel 8",price:28700,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:117,name:"Google Pixel 8 Pro",price:41000,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"],type:"android"},
+ {id:118,name:"Google Pixel Fold",price:73900,image:pixelImage,colors:pixelColors,memories:["256 ГБ","512 ГБ"],type:"android"},
+ {id:119,name:"Google Pixel 7a",price:20500,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:120,name:"Google Pixel 7",price:24600,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:121,name:"Google Pixel 7 Pro",price:36950,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ"],type:"android"},
+ {id:122,name:"Google Pixel 6a",price:18400,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:123,name:"Google Pixel 6",price:24600,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ"],type:"android"},
+ {id:124,name:"Google Pixel 6 Pro",price:36950,image:pixelImage,colors:pixelColors,memories:["128 ГБ","256 ГБ","512 ГБ"],type:"android"},
+ {id:125,name:"Google Pixel 5a",price:18400,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:126,name:"Google Pixel 5",price:28700,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:127,name:"Google Pixel 4a 5G",price:18400,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:128,name:"Google Pixel 4a",price:14300,image:pixelImage,colors:pixelColors,memories:["128 ГБ"],type:"android"},
+ {id:129,name:"Google Pixel 4",price:32800,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:130,name:"Google Pixel 4 XL",price:36950,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:131,name:"Google Pixel 3a",price:16400,image:pixelImage,colors:pixelColors,memories:["64 ГБ"],type:"android"},
+ {id:132,name:"Google Pixel 3a XL",price:19700,image:pixelImage,colors:pixelColors,memories:["64 ГБ"],type:"android"},
+ {id:133,name:"Google Pixel 3",price:32800,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:134,name:"Google Pixel 3 XL",price:36950,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:135,name:"Google Pixel 2",price:26700,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:136,name:"Google Pixel 2 XL",price:34900,image:pixelImage,colors:pixelColors,memories:["64 ГБ","128 ГБ"],type:"android"},
+ {id:137,name:"Google Pixel",price:24600,image:pixelImage,colors:pixelColors,memories:["32 ГБ","128 ГБ"],type:"android"},
+ {id:138,name:"Google Pixel XL",price:28700,image:pixelImage,colors:pixelColors,memories:["32 ГБ","128 ГБ"],type:"android"}
+];
+
 /* СОСТОЯНИЕ */
 let filter="Все";
 let watchFilter="Все";
+let androidFilter="Все";
 let currentProduct=null;
 let selectedColor={},selectedMemory={};
 let previousPage="catalog";
@@ -344,7 +432,7 @@ function save(){
  localStorage.setItem("splitMemories",JSON.stringify(selectedMemory));
 }
 
-function allProducts(){return [...productsData,...watchProductsData]}
+function allProducts(){return [...productsData,...watchProductsData,...androidProductsData]}
 function getProduct(id){return allProducts().find(p=>p.id===Number(id))}
 function colorName(p){return selectedColor[p.id]||p.colors[0][0]}
 function memoryName(p){return selectedMemory[p.id]||p.memories[0]}
@@ -370,6 +458,7 @@ function showPage(id){
  if(id==="orders")renderOrders();
  if(id==="checkout")renderCheckout();
  if(id==="watchCatalog")renderWatchProducts();
+ if(id==="androidCatalog")renderAndroidProducts();
  window.scrollTo(0,0);
 }
 function goBackFromDetail(){showPage(previousPage)}
@@ -419,11 +508,34 @@ function renderWatchProducts(){
  </article>`).join("");
 }
 
+/* ANDROID */
+function setAndroidFilter(f,el){
+ androidFilter=f;
+ document.querySelectorAll("#androidCatalog .chip").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ renderAndroidProducts();
+}
+function renderAndroidProducts(){
+ const q=(document.getElementById("androidSearch")?.value||"").toLowerCase();
+ const list=androidProductsData.filter(p=>{
+  const match=androidFilter==="Все"||p.name.includes("Pixel "+androidFilter);
+  return match&&p.name.toLowerCase().includes(q);
+ });
+ document.getElementById("androidProducts").innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-photo android-photo" onclick="openProduct(${p.id})">${imageHTML(p)}</div>
+  <h3>${p.name}</h3>
+  <div class="muted">${p.memories.join(" / ")}</div>
+  <div class="price">${money(getProductPrice(p,memoryName(p)))}</div>
+  <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
+ </article>`).join("");
+}
+
 /* КАРТОЧКА ТОВАРА */
 function openProduct(id){
  currentProduct=getProduct(id);
  if(!currentProduct)return;
- previousPage=currentProduct.type==="watch"?"watchCatalog":"catalog";
+ previousPage=currentProduct.type==="watch"?"watchCatalog":currentProduct.type==="android"?"androidCatalog":"catalog";
  if(!selectedColor[id])selectedColor[id]=currentProduct.colors[0][0];
  if(!selectedMemory[id])selectedMemory[id]=currentProduct.memories[0];
  renderDetail();
@@ -434,11 +546,12 @@ function renderDetail(){
  const c=colorName(p);
  const m=memoryName(p);
  const isWatch=p.type==="watch";
+ const isAndroid=p.type==="android";
  document.getElementById("detailContent").innerHTML=`
  <div class="detail">
-  <div class="detail-image ${isWatch?"watch-photo":""}">${imageHTML(p)}</div>
+  <div class="detail-image ${isWatch?"watch-photo":isAndroid?"android-photo":""}">${imageHTML(p)}</div>
   <h2>${p.name}</h2>
-  <div class="muted">${isWatch?"Умные часы Apple":p.id===33?"Складной смартфон Apple":"Смартфон Apple"}</div>
+  <div class="muted">${isWatch?"Умные часы Apple":isAndroid?"Смартфон Google Pixel":p.id===33?"Складной смартфон Apple":"Смартфон Apple"}</div>
   <div class="option-title">Цвет: ${c}</div>
   <div class="colors">
    ${p.colors.map(x=>`
@@ -458,11 +571,11 @@ function renderDetail(){
 }
 function chooseColor(name){
  selectedColor[currentProduct.id]=name;
- save();renderDetail();renderProducts();renderWatchProducts();renderCart();
+ save();renderDetail();renderProducts();renderWatchProducts();renderAndroidProducts();renderCart();
 }
 function chooseMemory(name){
  selectedMemory[currentProduct.id]=name;
- save();renderDetail();renderProducts();renderWatchProducts();
+ save();renderDetail();renderProducts();renderWatchProducts();renderAndroidProducts();
 }
 
 /* КОРЗИНА */
@@ -617,6 +730,7 @@ function completeOrder(id){
 /* ЗАПУСК */
 renderProducts();
 renderWatchProducts();
+renderAndroidProducts();
 updateCartCount();
 updateCities();
 </script>
