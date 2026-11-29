@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -23,7 +24,6 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer}
 
-/* ШАПКА */
 header{
  height:64px;
  padding:0 17px;
@@ -47,8 +47,6 @@ header{
  border-radius:12px;
  padding:10px 12px;
 }
-
-/* ОСНОВНОЙ КОНТЕНТ */
 main{
  max-width:1000px;
  margin:auto;
@@ -200,13 +198,8 @@ h2{font-size:22px}
 .notice{color:var(--muted);font-size:12px;line-height:1.5}
 .section-title{display:flex;justify-content:space-between;align-items:center}
 
-/* НИЖНЕГО МЕНЮ НЕТ */
-nav,
-.bottomnav,
-.bottom-nav,
-.bottom-navigation,
-.nav-menu,
-.navbtn{
+/* Нижняя панель отсутствует */
+nav,.bottomnav,.bottom-nav,.bottom-navigation,.nav-menu,.navbtn{
  display:none!important;
 }
 
@@ -280,17 +273,11 @@ nav,
    <option>Пункт выдачи №3</option>
    <option>Пункт выдачи №4</option>
   </select>
-
-  <div class="option-title">Имя получателя</div>
-  <input id="customer" class="field" placeholder="Ваше имя">
-
-  <div class="option-title">Телефон</div>
-  <input id="phone" class="field" placeholder="+7 / +375" type="tel">
  </div>
 
  <div class="panel">
   <div id="checkoutSummary"></div>
-  <p class="notice">Доставка ориентировочно через 2 дня. Демонстрационный магазин, оплата не производится.</p>
+  <p class="notice">Доставка ориентировочно через 2 дня.</p>
   <button class="primary" onclick="placeOrder()">Подтвердить заказ</button>
  </div>
 </section>
@@ -380,6 +367,7 @@ function renderProducts(){
   (filter==="Все"||p.name.includes(filter))&&
   p.name.toLowerCase().includes(q)
  );
+
  document.getElementById("products").innerHTML=list.map(p=>`
   <article class="product">
    <div class="product-photo" onclick="openProduct(${p.id})">${imageHTML(p)}</div>
@@ -555,22 +543,12 @@ function placeOrder(){
   return;
  }
 
- let name=document.getElementById("customer").value.trim();
- let phone=document.getElementById("phone").value.trim();
-
- if(!name||!phone){
-  alert("Заполни имя и телефон");
-  return;
- }
-
  let now=Date.now();
 
  let o={
   id:now,
   date:now,
   arrival:now+172800000,
-  name,
-  phone,
   country:document.getElementById("country").value,
   city:document.getElementById("city").value,
   pickup:document.getElementById("pickup").value,
