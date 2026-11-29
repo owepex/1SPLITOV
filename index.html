@@ -7,7 +7,6 @@
 <title>1 SPLIT</title>
 <link rel="icon" type="image/png" href="/1SPLITOV/icon.PNG">
 <link rel="apple-touch-icon" href="/1SPLITOV/icon.PNG">
-
 <style>
 :root{
  --bg:#070d18;
@@ -99,17 +98,57 @@ h2{font-size:22px}
 .status{color:var(--green);font-size:12px;margin:10px 0}
 .notice{color:var(--muted);font-size:12px;line-height:1.5}
 .section-title{display:flex;justify-content:space-between;align-items:center}
+
+/* Главное меню */
+.menu-intro{
+ padding:27px 21px;border-radius:24px;
+ background:linear-gradient(135deg,#173b69,#0c1729 75%);
+ border:1px solid #29466d;margin-bottom:22px
+}
+.menu-intro small{color:#8fc5ff;font-weight:800;letter-spacing:2px}
+.menu-intro h1{font-size:34px;line-height:1.08;margin:13px 0 9px}
+.menu-intro p{color:var(--muted);font-size:13px;margin:0}
+.menu-title{font-size:21px;margin:25px 0 13px}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.category-card{
+ min-width:0;background:linear-gradient(145deg,#172943,#0e192b);
+ border:1px solid var(--line);border-radius:21px;padding:15px;
+ text-align:left;color:white;overflow:hidden
+}
+.category-card:active{transform:scale(.98)}
+.category-card .category-art{
+ height:135px;display:flex;align-items:center;justify-content:center;
+ margin:-3px -3px 12px;overflow:hidden;border-radius:15px
+}
+.category-art img{width:100%;height:100%;object-fit:contain}
+.category-card h3{font-size:17px;margin:0 0 5px}
+.category-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.category-link{font-size:12px;font-weight:800;color:var(--green)}
+.menu-note{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.5}
+
+/* Каталог часов */
+.watch-hero{
+ padding:22px 19px;border-radius:22px;
+ background:linear-gradient(120deg,#263d59,#101c30);
+ border:1px solid #385575;margin-bottom:20px
+}
+.watch-hero small{color:#9bcaff;letter-spacing:2px;font-weight:bold}
+.watch-hero h1{font-size:29px;margin:10px 0 7px}
+.watch-hero p{font-size:13px;color:var(--muted);margin:0}
+.watch-photo{background:#f4f4f4}
+.watch-photo img{mix-blend-mode:multiply}
 @media(min-width:700px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
  .product-photo{height:240px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category-card .category-art{height:190px}
 }
 </style>
 </head>
-
 <body>
 <header>
- <div class="logo" onclick="showPage('catalog')" role="button" tabindex="0"
- onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('catalog')}">
+ <div class="logo" onclick="showPage('home')" role="button" tabindex="0"
+ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('home')}">
   1 <span>SPLIT</span>
  </div>
  <div>
@@ -119,13 +158,49 @@ h2{font-size:22px}
 </header>
 
 <main>
-<section id="catalog" class="page active">
+
+<!-- ГЛАВНОЕ МЕНЮ -->
+<section id="home" class="page active">
+ <div class="menu-intro">
+  <small>1 SPLIT STORE</small>
+  <h1>Техника Apple.<br>Без лишнего.</h1>
+  <p>Выбирай устройство и оформляй заказ онлайн.</p>
+ </div>
+
+ <h2 class="menu-title">Выбери каталог</h2>
+
+ <div class="category-grid">
+  <button class="category-card" onclick="showPage('catalog')">
+   <div class="category-art">
+    <img src="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-color-lineup-250909_inline.jpg.large.jpg" alt="iPhone">
+   </div>
+   <h3>iPhone</h3>
+   <p>Смартфоны Apple</p>
+   <span class="category-link">Открыть каталог →</span>
+  </button>
+
+  <button class="category-card" onclick="showPage('watchCatalog')">
+   <div class="category-art">
+    <img src="https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-hero-250909_big.jpg.large.jpg" alt="Apple Watch">
+   </div>
+   <h3>Apple Watch</h3>
+   <p>Умные часы Apple</p>
+   <span class="category-link">Открыть каталог →</span>
+  </button>
+ </div>
+
+ <p class="menu-note">Выбери нужную категорию, чтобы посмотреть доступные модели и цены.</p>
+</section>
+
+<!-- КАТАЛОГ IPHONE — СОХРАНЁН -->
+<section id="catalog" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
  <div class="hero">
   <small>1 SPLIT STORE</small>
   <h1>Техника Apple.<br>Без лишнего.</h1>
   <p>Выбирай свой iPhone и оформляй заказ онлайн.</p>
  </div>
- <h2>Каталог</h2>
+ <h2>Каталог iPhone</h2>
  <input id="search" class="search" placeholder="Поиск iPhone..." oninput="renderProducts()">
  <div class="filters">
   <button class="chip active" onclick="setFilter('Все',this)">Все</button>
@@ -139,12 +214,25 @@ h2{font-size:22px}
  <div id="products" class="products"></div>
 </section>
 
+<!-- НОВЫЙ КАТАЛОГ APPLE WATCH -->
+<section id="watchCatalog" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
+ <div class="watch-hero">
+  <small>1 SPLIT WATCH</small>
+  <h1>Apple Watch</h1>
+  <p>Найди часы под свой стиль и ритм жизни.</p>
+ </div>
+ <h2>Каталог Apple Watch</h2>
+ <div id="watchProducts" class="products"></div>
+</section>
+
 <section id="detail" class="page">
- <button class="back" onclick="showPage('catalog')">← Назад</button>
+ <button class="back" onclick="goBackFromDetail()">← Назад</button>
  <div id="detailContent"></div>
 </section>
 
 <section id="cart" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
  <h2>Корзина</h2>
  <div id="cartContent"></div>
 </section>
@@ -175,6 +263,7 @@ h2{font-size:22px}
 </section>
 
 <section id="orders" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
  <h2>Мои заказы</h2>
  <div class="tabs">
   <button class="tab active" onclick="showOrderTab('active',this)">Активные</button>
@@ -187,7 +276,6 @@ h2{font-size:22px}
 <script>
 const base18pro="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg";
 const air="https://www.apple.com/newsroom/images/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/article/Apple-iPhone-Air-color-lineup-250909_big.jpg.large.jpg";
-
 const base17="https://www.apple.com/newsroom/images/2025/09/apple-debuts-iphone-17/article/Apple-iPhone-17-hero-250909_inline.jpg.large.jpg";
 const pro17="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-color-lineup-250909_inline.jpg.large.jpg";
 const pro16="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-finish-lineup-240909_big.jpg.large.jpg";
@@ -197,6 +285,7 @@ const base15="https://www.apple.com/newsroom/images/2023/09/apple-debuts-iphone-
 const pro14="https://www.apple.com/newsroom/images/product/iphone/geo/Apple-iPhone-14-Pro-iPhone-14-Pro-Max-space-black-220907-geo_inline.jpg.large.jpg";
 const base14="https://www.apple.com/newsroom/images/product/iphone/standard/Apple-iPhone-14-iPhone-14-Plus-2up-midnight-220907_inline.jpg.large.jpg";
 
+/* ДАННЫЕ IPHONE — НЕ МЕНЯЛ */
 const productsData=[
  {id:13,name:"iPhone 18 Pro",price:50000,image:base18pro,colors:[["Бордовый","#642b3b"],["Чёрный","#252525"],["Серебристый","#c8cbd0"],["Ледниковый","#a8c8d8"]],memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
  {id:14,name:"iPhone 18 Pro Max",price:68000,image:base18pro,colors:[["Бордовый","#642b3b"],["Чёрный","#252525"],["Серебристый","#c8cbd0"],["Ледниковый","#a8c8d8"]],memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]},
@@ -215,7 +304,39 @@ const productsData=[
  {id:12,name:"iPhone 14",price:49990,image:base14,colors:[["Полночь","#252b34"],["Синий","#6685aa"],["Сияющая звезда","#e8e4d8"],["Фиолетовый","#b9a6d1"],["Product Red","#bd2733"]],memories:["128 ГБ","256 ГБ","512 ГБ"]}
 ];
 
+/* НОВЫЕ APPLE WATCH */
+const watchProductsData=[
+ {
+  id:16,
+  name:"Apple Watch Ultra 3",
+  price:25000,
+  image:"https://www.apple.com/newsroom/images/2025/09/introducing-apple-watch-ultra-3/article/Apple-Watch-Ultra-3-hero-250909_big.jpg.large.jpg",
+  colors:[["Натуральный титан","#aaa99f"],["Чёрный титан","#292929"]],
+  memories:["49 мм"],
+  type:"watch"
+ },
+ {
+  id:17,
+  name:"Apple Watch SE 3",
+  price:12500,
+  image:"https://www.apple.com/newsroom/images/2025/09/apple-introduces-apple-watch-se-3/article/Apple-Watch-SE-3-hero-250909_big.jpg.large.jpg",
+  colors:[["Тёмная ночь","#303c4d"],["Сияющая звезда","#dedbd2"]],
+  memories:["40 мм","44 мм"],
+  type:"watch"
+ },
+ {
+  id:18,
+  name:"Apple Watch Series 11",
+  price:17500,
+  image:"https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-hero-250909_big.jpg.large.jpg",
+  colors:[["Розовое золото","#c9a58f"],["Чёрный","#292929"],["Серебристый","#c7c7c7"]],
+  memories:["42 мм","46 мм"],
+  type:"watch"
+ }
+];
+
 let filter="Все",currentProduct=null,selectedColor={},selectedMemory={};
+let previousPage="catalog";
 let cart=JSON.parse(localStorage.getItem("splitCart")||"[]");
 let orders=JSON.parse(localStorage.getItem("splitOrders")||"[]");
 let completed=JSON.parse(localStorage.getItem("splitCompleted")||"[]");
@@ -229,7 +350,9 @@ function save(){
  localStorage.setItem("splitCompleted",JSON.stringify(completed));
  localStorage.setItem("splitColors",JSON.stringify(selectedColor));
 }
-function getProduct(id){return productsData.find(p=>p.id===Number(id))}
+function getProduct(id){
+ return [...productsData,...watchProductsData].find(p=>p.id===Number(id));
+}
 function colorName(p){return selectedColor[p.id]||p.colors[0][0]}
 function imageHTML(p,color){
  return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.1'">`;
@@ -254,16 +377,32 @@ function renderProducts(){
   <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
  </article>`).join("");
 }
+function renderWatchProducts(){
+ document.getElementById("watchProducts").innerHTML=watchProductsData.map(p=>`
+ <article class="product">
+  <div class="product-photo watch-photo" onclick="openProduct(${p.id})">${imageHTML(p,colorName(p))}</div>
+  <h3>${p.name}</h3>
+  <div class="muted">${p.memories.join(" / ")}</div>
+  <div class="price">${money(p.price)}</div>
+  <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
+ </article>`).join("");
+}
+
 function showPage(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  if(id==="cart")renderCart();
  if(id==="orders")renderOrders();
  if(id==="checkout")renderCheckout();
+ if(id==="watchCatalog")renderWatchProducts();
  window.scrollTo(0,0);
+}
+function goBackFromDetail(){
+ showPage(previousPage);
 }
 function openProduct(id){
  currentProduct=getProduct(id);
+ previousPage=currentProduct.type==="watch"?"watchCatalog":"catalog";
  if(!selectedColor[id])selectedColor[id]=currentProduct.colors[0][0];
  if(!selectedMemory[id])selectedMemory[id]=currentProduct.memories[0];
  renderDetail();
@@ -271,14 +410,15 @@ function openProduct(id){
 }
 function renderDetail(){
  let p=currentProduct,c=colorName(p),m=selectedMemory[p.id]||p.memories[0];
+ let isWatch=p.type==="watch";
  document.getElementById("detailContent").innerHTML=`
  <div class="detail">
-  <div class="detail-image">${imageHTML(p,c)}</div>
+  <div class="detail-image ${isWatch?"watch-photo":""}">${imageHTML(p,c)}</div>
   <h2>${p.name}</h2>
-  <div class="muted">Оригинальный смартфон Apple</div>
+  <div class="muted">${isWatch?"Умные часы Apple":"Оригинальный смартфон Apple"}</div>
   <div class="option-title">Цвет: ${c}</div>
   <div class="colors">${p.colors.map(x=>`<button class="color-option ${x[0]===c?"selected":""}" onclick="chooseColor('${x[0]}')"><i class="swatch" style="background:${x[1]}"></i>${x[0]}</button>`).join("")}</div>
-  <div class="option-title">Объём памяти</div>
+  <div class="option-title">${isWatch?"Размер корпуса":"Объём памяти"}</div>
   <div class="memories">${p.memories.map(x=>`<button class="memory ${x===m?"selected":""}" onclick="chooseMemory('${x}')">${x}</button>`).join("")}</div>
   <div class="detail-price">${money(p.price)}</div>
   <button class="primary" onclick="addToCart()">Добавить в корзину</button>
@@ -286,7 +426,7 @@ function renderDetail(){
 }
 function chooseColor(name){
  selectedColor[currentProduct.id]=name;
- save();renderDetail();renderProducts();renderCart();
+ save();renderDetail();renderProducts();renderWatchProducts();renderCart();
 }
 function chooseMemory(name){
  selectedMemory[currentProduct.id]=name;
@@ -305,7 +445,7 @@ function updateCartCount(){
 function renderCart(){
  let root=document.getElementById("cartContent");
  if(!cart.length){
-  root.innerHTML='<div class="empty"><b>Корзина пуста</b>Добавь сюда свой первый iPhone</div>';
+  root.innerHTML='<div class="empty"><b>Корзина пуста</b>Добавь сюда свой первый товар</div>';
   return;
  }
  let total=0;
@@ -368,7 +508,7 @@ function renderOrders(){
  root.innerHTML=list.map(o=>`
  <div class="panel">
   <div class="section-title"><b>Заказ №${String(o.id).slice(-6)}</b><span class="muted">${new Date(o.date).toLocaleDateString("ru-RU")}</span></div>
-  ${o.items.map(x=>{let p=getProduct(x.id);return `<div class="order-row" style="margin:12px 0"><div class="mini-photo">${imageHTML(p,x.color)}</div><div class="row-info"><h3>${p.name}</h3><p>${x.color} · ${x.memory}</p><p>Количество: ${x.qty}</p></div></div>`}).join("")}
+  ${o.items.map(x=>{let p=getProduct(x.id);return `<div class="order-row" style="margin:12px 0"><div class="mini-photo">${imageHTML(p,x.color)}</div><div class="row-info"><h3>${p?p.name:"Товар"}</h3><p>${x.color} · ${x.memory}</p><p>Количество: ${x.qty}</p></div></div>`}).join("")}
   <p class="muted">${o.country}, ${o.city}<br>${o.pickup}</p>
   <div class="section-title"><b>Итого</b><b>${money(o.total)}</b></div>
   <div class="status">${orderTab==="done"?"Заказ забран":o.arrived?"Заказ прибыл":"Ожидаемая доставка: "+new Date(o.arrival).toLocaleDateString("ru-RU")}</div>
@@ -381,7 +521,9 @@ function completeOrder(id){
  completed.unshift(orders.splice(i,1)[0]);
  save();renderOrders();
 }
+
 renderProducts();
+renderWatchProducts();
 updateCartCount();
 updateCities();
 </script>
