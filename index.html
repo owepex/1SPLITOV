@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>1 SPLIT</title>
-<link rel="icon" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
+
+<!-- ИСПРАВЛЕННЫЙ ПУТЬ К ИКОНКЕ -->
+<link rel="icon" type="image/png" href="/1SPLITOV/icon.PNG">
+<link rel="apple-touch-icon" href="/1SPLITOV/icon.PNG">
+
 <style>
 :root{--bg:#090b0a;--panel:#151916;--panel2:#202621;--green:#b7f36b;--muted:#929b94;--line:#2a322c}
 *{box-sizing:border-box}
@@ -144,10 +147,7 @@ h2{font-size:22px}
 <script>
 const base17="https://www.apple.com/newsroom/images/2025/09/apple-debuts-iphone-17/article/Apple-iPhone-17-hero-250909_inline.jpg.large.jpg";
 const pro17="https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-color-lineup-250909_inline.jpg.large.jpg";
-
-/* ИСПРАВЛЕННАЯ ФОТОГРАФИЯ IPHONE 16 PRO */
 const pro16="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-finish-lineup-240909_big.jpg.large.jpg";
-
 const base16="https://www.apple.com/newsroom/images/2024/09/get-ready-to-upgrade-to-the-new-iphone-16-apple-watch-and-airpods-lineups/article/Apple-iPhone-16_inline.jpg.large.jpg";
 const pro15="https://www.apple.com/newsroom/images/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/article/Apple-iPhone-15-Pro-lineup-hero-230912_Full-Bleed-Image.jpg.large.jpg";
 const base15="https://www.apple.com/newsroom/images/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/article/Apple-iPhone-15-lineup-hero-230912_inline.jpg.large.jpg";
@@ -173,6 +173,7 @@ let filter="Все",currentProduct=null,selectedColor={},selectedMemory={};
 let cart=JSON.parse(localStorage.getItem("splitCart")||"[]");
 let orders=JSON.parse(localStorage.getItem("splitOrders")||"[]");
 let completed=JSON.parse(localStorage.getItem("splitCompleted")||"[]");
+let orderTab="active";
 
 try{selectedColor=JSON.parse(localStorage.getItem("splitColors")||"{}")}catch(e){selectedColor={}}
 
@@ -184,7 +185,6 @@ function save(){
 }
 function getProduct(id){return productsData.find(p=>p.id===Number(id))}
 function colorName(p){return selectedColor[p.id]||p.colors[0][0]}
-
 function imageHTML(p,color){
  return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.1'">`;
 }
@@ -196,7 +196,6 @@ function setFilter(f,el){
  el.classList.add("active");
  renderProducts();
 }
-
 function renderProducts(){
  let q=(document.getElementById("search")?.value||"").toLowerCase();
  let list=productsData.filter(p=>(filter==="Все"||p.name.includes(filter))&&p.name.toLowerCase().includes(q));
@@ -209,7 +208,6 @@ function renderProducts(){
   <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
  </article>`).join("");
 }
-
 function showPage(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -218,7 +216,6 @@ function showPage(id){
  if(id==="checkout")renderCheckout();
  window.scrollTo(0,0);
 }
-
 function openProduct(id){
  currentProduct=getProduct(id);
  if(!selectedColor[id])selectedColor[id]=currentProduct.colors[0][0];
@@ -226,7 +223,6 @@ function openProduct(id){
  renderDetail();
  showPage("detail");
 }
-
 function renderDetail(){
  let p=currentProduct,c=colorName(p),m=selectedMemory[p.id]||p.memories[0];
  document.getElementById("detailContent").innerHTML=`
@@ -242,7 +238,6 @@ function renderDetail(){
   <button class="primary" onclick="addToCart()">Добавить в корзину</button>
  </div>`;
 }
-
 function chooseColor(name){
  selectedColor[currentProduct.id]=name;
  save();
@@ -254,7 +249,6 @@ function chooseMemory(name){
  selectedMemory[currentProduct.id]=name;
  renderDetail();
 }
-
 function addToCart(){
  let p=currentProduct,color=colorName(p),memory=selectedMemory[p.id]||p.memories[0];
  let item=cart.find(x=>x.id===p.id&&x.color===color&&x.memory===memory);
@@ -264,11 +258,9 @@ function addToCart(){
  updateCartCount();
  showPage("cart");
 }
-
 function updateCartCount(){
  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
 }
-
 function renderCart(){
  let root=document.getElementById("cartContent");
  if(!cart.length){
@@ -288,7 +280,6 @@ function renderCart(){
   </div></div>`;
  }).join("")+`<div class="panel"><div class="section-title"><b>Итого</b><b>${money(total)}</b></div><br><button class="primary" onclick="showPage('checkout')">Оформить заказ</button></div>`;
 }
-
 function changeQty(i,d){
  cart[i].qty+=d;
  if(cart[i].qty<=0)cart.splice(i,1);
@@ -297,52 +288,34 @@ function changeQty(i,d){
 function removeCart(i){
  cart.splice(i,1);save();updateCartCount();renderCart();
 }
-
 function updateCities(){
  let country=document.getElementById("country").value;
  let cities=country==="Россия"?["Москва","Санкт-Петербург","Казань","Екатеринбург","Новосибирск","Краснодар"]:["Минск","Брест","Гомель","Гродно","Витебск","Могилёв"];
  document.getElementById("city").innerHTML=cities.map(x=>`<option>${x}</option>`).join("");
 }
-
 function renderCheckout(){
  updateCities();
  let total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0);
  document.getElementById("checkoutSummary").innerHTML=`<div class="section-title"><b>Товары: ${cart.reduce((s,x)=>s+x.qty,0)}</b><b>${money(total)}</b></div><p class="muted">Ожидаемая доставка: через 2 дня</p>`;
 }
-
 function placeOrder(){
  if(!cart.length){showPage("cart");return}
  let now=Date.now();
- let o={
-  id:now,date:now,arrival:now+172800000,
-  country:document.getElementById("country").value,
-  city:document.getElementById("city").value,
-  pickup:document.getElementById("pickup").value,
-  items:cart.map(x=>({...x})),
-  total:cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0)
- };
- orders.unshift(o);
- cart=[];
- save();
- updateCartCount();
+ let o={id:now,date:now,arrival:now+172800000,country:document.getElementById("country").value,city:document.getElementById("city").value,pickup:document.getElementById("pickup").value,items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0)};
+ orders.unshift(o);cart=[];save();updateCartCount();
  alert("Заказ оформлен!");
  showPage("orders");
 }
-
 function refreshArrivals(){
  orders.forEach(o=>{if(Date.now()>=o.arrival)o.arrived=true});
  save();
 }
-
 function showOrderTab(tab,el){
  orderTab=tab;
  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
  renderOrders();
 }
-
-let orderTab="active";
-
 function renderOrders(){
  refreshArrivals();
  let list=orderTab==="active"?orders:completed;
@@ -361,7 +334,6 @@ function renderOrders(){
   ${orderTab==="active"&&o.arrived?`<button class="primary" onclick="completeOrder(${o.id})">Забрали</button>`:""}
  </div>`).join("");
 }
-
 function completeOrder(id){
  let i=orders.findIndex(o=>o.id===id);
  if(i<0)return;
