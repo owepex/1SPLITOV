@@ -2,65 +2,214 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>1 SPLIT</title>
 <style>
-:root{--bg:#090b0a;--panel:#151916;--panel2:#202621;--green:#b7f36b;--muted:#929b94;--line:#2a322c}
+:root{
+ --bg:#090b0a;
+ --panel:#151916;
+ --panel2:#202621;
+ --green:#b7f36b;
+ --muted:#929b94;
+ --line:#2a322c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f6f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#f5f6f5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{height:64px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b0af2;backdrop-filter:blur(15px);z-index:5}
+
+/* ШАПКА */
+header{
+ height:64px;
+ padding:0 17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ background:#090b0af2;
+ backdrop-filter:blur(15px);
+ z-index:5;
+}
 .logo{font-size:22px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--green)}
-.iconbtn{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:10px}
-main{max-width:1000px;margin:auto;padding:18px 15px 40px}
+.header-actions{display:flex;gap:8px}
+.iconbtn{
+ background:var(--panel);
+ border:1px solid var(--line);
+ color:white;
+ border-radius:12px;
+ padding:10px 12px;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:18px 15px 30px;
+}
 .page{display:none}
 .page.active{display:block}
-.hero{padding:25px 20px;border-radius:22px;background:linear-gradient(120deg,#1d2b20,#111712);border:1px solid #2c3b2e;margin-bottom:25px}
+.hero{
+ padding:25px 20px;
+ border-radius:22px;
+ background:linear-gradient(120deg,#1d2b20,#111712);
+ border:1px solid #2c3b2e;
+ margin-bottom:25px;
+}
 .hero small{color:var(--green);letter-spacing:2px;font-weight:bold}
 .hero h1{font-size:32px;line-height:1.1;margin:13px 0 8px}
 .hero p,.muted{color:var(--muted);font-size:13px}
 h2{font-size:22px}
-.search,.field,select{width:100%;padding:14px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;margin:8px 0 13px;outline:none}
+.search,.field,select{
+ width:100%;
+ padding:14px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+ border-radius:13px;
+ margin:8px 0 13px;
+ outline:none;
+}
 .filters{display:flex;gap:8px;overflow:auto;margin:12px 0 17px}
-.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:white;border-radius:30px;padding:9px 14px}
+.chip{
+ white-space:nowrap;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+ border-radius:30px;
+ padding:9px 14px;
+}
 .chip.active{background:var(--green);color:#111;border-color:var(--green)}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:10px;overflow:hidden}
-.product-photo{height:190px;background:#101411;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.product{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:10px;
+ overflow:hidden;
+}
+.product-photo{
+ height:190px;
+ background:#101411;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ margin-bottom:12px;
+}
 .product-photo img{width:100%;height:100%;object-fit:contain}
 .product h3{font-size:15px;margin:0 0 6px}
 .price{font-weight:850;font-size:17px;margin:10px 0}
-.primary{width:100%;border:0;background:var(--green);color:#101510;font-weight:800;border-radius:12px;padding:13px}
-.secondary{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:12px;padding:11px}
+.primary{
+ width:100%;
+ border:0;
+ background:var(--green);
+ color:#101510;
+ font-weight:800;
+ border-radius:12px;
+ padding:13px;
+}
 .back{background:none;color:var(--green);border:0;padding:5px 0 15px}
-.detail-image{height:330px;background:#101411;border-radius:19px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:15px}
+.detail-image{
+ height:330px;
+ background:#101411;
+ border-radius:19px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ margin-bottom:15px;
+}
 .detail-image img{width:100%;height:100%;object-fit:contain}
 .option-title{font-size:13px;color:var(--muted);margin:18px 0 10px}
 .colors,.memories{display:flex;gap:8px;flex-wrap:wrap}
-.color-option,.memory{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:10px;font-size:12px}
+.color-option,.memory{
+ background:var(--panel);
+ border:1px solid var(--line);
+ color:white;
+ border-radius:12px;
+ padding:10px;
+ font-size:12px;
+}
 .color-option.selected,.memory.selected{border-color:var(--green);color:var(--green)}
-.swatch{display:inline-block;width:15px;height:15px;border-radius:50%;border:1px solid #ffffff55;vertical-align:middle;margin-right:6px}
+.swatch{
+ display:inline-block;
+ width:15px;
+ height:15px;
+ border-radius:50%;
+ border:1px solid #ffffff55;
+ vertical-align:middle;
+ margin-right:6px;
+}
 .detail-price{font-size:27px;font-weight:900;margin:22px 0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:14px;
+ margin-bottom:12px;
+}
 .cart-row,.order-row{display:flex;gap:12px;align-items:center}
-.mini-photo{width:82px;height:95px;flex-shrink:0;background:#101411;border-radius:11px;overflow:hidden}
+.mini-photo{
+ width:82px;
+ height:95px;
+ flex-shrink:0;
+ background:#101411;
+ border-radius:11px;
+ overflow:hidden;
+}
 .mini-photo img{width:100%;height:100%;object-fit:contain}
 .row-info{flex:1;min-width:0}
 .row-info h3{font-size:14px;margin:0 0 5px}
 .row-info p{font-size:12px;color:var(--muted);margin:4px 0}
 .remove{background:none;border:0;color:#ff7777;font-size:12px}
 .qty{display:flex;align-items:center;gap:10px;margin-top:8px}
-.qty button{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:8px;width:27px;height:27px}
+.qty button{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--line);
+ border-radius:8px;
+ width:27px;
+ height:27px;
+}
 .empty{text-align:center;padding:45px 15px;color:var(--muted)}
 .empty b{display:block;color:white;font-size:18px;margin-bottom:8px}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
-.tab{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:white}
+.tab{
+ flex:1;
+ padding:12px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+}
 .tab.active{background:var(--green);color:#111}
 .status{color:var(--green);font-size:12px;margin:10px 0}
 .notice{color:var(--muted);font-size:12px;line-height:1.5}
 .section-title{display:flex;justify-content:space-between;align-items:center}
+
+/* НИЖНЕГО МЕНЮ НЕТ */
+nav,
+.bottomnav,
+.bottom-nav,
+.bottom-navigation,
+.nav-menu,
+.navbtn{
+ display:none!important;
+}
+
 @media(min-width:700px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
  .product-photo{height:240px}
@@ -71,21 +220,24 @@ h2{font-size:22px}
 
 <header>
  <div class="logo">1 <span>SPLIT</span></div>
- <div>
-  <button class="iconbtn" onclick="showPage('orders')">▤</button>
+ <div class="header-actions">
+  <button class="iconbtn" onclick="showPage('orders')">▤ Заказы</button>
   <button class="iconbtn" onclick="showPage('cart')">🛒 <span id="cartCount">0</span></button>
  </div>
 </header>
 
 <main>
+
 <section id="catalog" class="page active">
  <div class="hero">
   <small>1 SPLIT STORE</small>
   <h1>Техника Apple.<br>Без лишнего.</h1>
   <p>Выбирай свой iPhone и оформляй заказ онлайн.</p>
  </div>
+
  <h2>Каталог</h2>
  <input id="search" class="search" placeholder="Поиск iPhone..." oninput="renderProducts()">
+
  <div class="filters">
   <button class="chip active" onclick="setFilter('Все',this)">Все</button>
   <button class="chip" onclick="setFilter('17',this)">iPhone 17</button>
@@ -93,6 +245,7 @@ h2{font-size:22px}
   <button class="chip" onclick="setFilter('15',this)">iPhone 15</button>
   <button class="chip" onclick="setFilter('14',this)">iPhone 14</button>
  </div>
+
  <div id="products" class="products"></div>
 </section>
 
@@ -109,14 +262,17 @@ h2{font-size:22px}
 <section id="checkout" class="page">
  <button class="back" onclick="showPage('cart')">← Корзина</button>
  <h2>Оформление заказа</h2>
+
  <div class="panel">
   <div class="option-title">Страна</div>
   <select id="country" onchange="updateCities()">
    <option>Россия</option>
    <option>Беларусь</option>
   </select>
+
   <div class="option-title">Город</div>
   <select id="city"></select>
+
   <div class="option-title">Пункт выдачи</div>
   <select id="pickup">
    <option>Пункт выдачи №1</option>
@@ -124,11 +280,14 @@ h2{font-size:22px}
    <option>Пункт выдачи №3</option>
    <option>Пункт выдачи №4</option>
   </select>
+
   <div class="option-title">Имя получателя</div>
   <input id="customer" class="field" placeholder="Ваше имя">
+
   <div class="option-title">Телефон</div>
   <input id="phone" class="field" placeholder="+7 / +375" type="tel">
  </div>
+
  <div class="panel">
   <div id="checkoutSummary"></div>
   <p class="notice">Доставка ориентировочно через 2 дня. Демонстрационный магазин, оплата не производится.</p>
@@ -144,6 +303,7 @@ h2{font-size:22px}
  </div>
  <div id="ordersContent"></div>
 </section>
+
 </main>
 
 <script>
@@ -171,17 +331,18 @@ const productsData=[
 {id:12,name:"iPhone 14",price:49990,image:base14,colors:[["Полночь","#252b34"],["Синий","#6685aa"],["Сияющая звезда","#e8e4d8"],["Фиолетовый","#b9a6d1"],["Product Red","#bd2733"]],memories:["128 ГБ","256 ГБ","512 ГБ"]}
 ];
 
-let filter="Все",currentProduct=null,selectedColor={},selectedMemory={};
+let filter="Все";
+let currentProduct=null;
+let selectedColor={};
+let selectedMemory={};
 let cart=JSON.parse(localStorage.getItem("splitCart")||"[]");
 let orders=JSON.parse(localStorage.getItem("splitOrders")||"[]");
 let completed=JSON.parse(localStorage.getItem("splitCompleted")||"[]");
 let orderTab="active";
 
 try{
- selectedColor=JSON.parse(localStorage.getItem("splitColors")||"{}")
-}catch(e){
- selectedColor={}
-}
+ selectedColor=JSON.parse(localStorage.getItem("splitColors")||"{}");
+}catch(e){selectedColor={}}
 
 function save(){
  localStorage.setItem("splitCart",JSON.stringify(cart));
@@ -191,47 +352,46 @@ function save(){
 }
 
 function getProduct(id){
- return productsData.find(p=>p.id===Number(id))
+ return productsData.find(p=>p.id===Number(id));
 }
 
 function colorName(p){
- return selectedColor[p.id]||p.colors[0][0]
+ return selectedColor[p.id]||p.colors[0][0];
 }
 
-function imageFor(p){
- return p.image
-}
-
-function imageHTML(p,color){
- let src=imageFor(p);
- return `<img src="${src}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.1'">`
+function imageHTML(p){
+ return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.1'">`;
 }
 
 function money(n){
- return n.toLocaleString("ru-RU")+" ₽"
+ return n.toLocaleString("ru-RU")+" ₽";
 }
 
 function setFilter(f,el){
  filter=f;
  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
- renderProducts()
+ renderProducts();
 }
 
 function renderProducts(){
  let q=(document.getElementById("search")?.value||"").toLowerCase();
- let list=productsData.filter(p=>(filter==="Все"||p.name.includes(filter))&&p.name.toLowerCase().includes(q));
+ let list=productsData.filter(p=>
+  (filter==="Все"||p.name.includes(filter))&&
+  p.name.toLowerCase().includes(q)
+ );
  document.getElementById("products").innerHTML=list.map(p=>`
- <article class="product">
-  <div class="product-photo" onclick="openProduct(${p.id})">${imageHTML(p,colorName(p))}</div>
-  <h3>${p.name}</h3>
-  <div class="muted">${colorName(p)}</div>
-  <div class="price">${money(p.price)}</div>
-  <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
- </article>`).join("");
+  <article class="product">
+   <div class="product-photo" onclick="openProduct(${p.id})">${imageHTML(p)}</div>
+   <h3>${p.name}</h3>
+   <div class="muted">${colorName(p)}</div>
+   <div class="price">${money(p.price)}</div>
+   <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
+  </article>
+ `).join("");
 }
 
-function showPage(id,nav){
+function showPage(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  if(id==="cart")renderCart();
@@ -249,27 +409,33 @@ function openProduct(id){
 }
 
 function renderDetail(){
- let p=currentProduct,c=colorName(p),m=selectedMemory[p.id]||p.memories[0];
+ let p=currentProduct;
+ let c=colorName(p);
+ let m=selectedMemory[p.id]||p.memories[0];
+
  document.getElementById("detailContent").innerHTML=`
- <div class="detail">
-  <div class="detail-image">${imageHTML(p,c)}</div>
-  <h2>${p.name}</h2>
-  <div class="muted">Оригинальный смартфон Apple</div>
-  <div class="option-title">Цвет: ${c}</div>
-  <div class="colors">
-   ${p.colors.map(x=>`
-    <button class="color-option ${x[0]===c?"selected":""}" onclick="chooseColor('${x[0]}')">
-     <i class="swatch" style="background:${x[1]}"></i>${x[0]}
-    </button>`).join("")}
+  <div class="detail">
+   <div class="detail-image">${imageHTML(p)}</div>
+   <h2>${p.name}</h2>
+   <div class="muted">Смартфон Apple</div>
+   <div class="option-title">Цвет: ${c}</div>
+   <div class="colors">
+    ${p.colors.map(x=>`
+     <button class="color-option ${x[0]===c?"selected":""}" onclick="chooseColor('${x[0]}')">
+      <i class="swatch" style="background:${x[1]}"></i>${x[0]}
+     </button>
+    `).join("")}
+   </div>
+   <div class="option-title">Объём памяти</div>
+   <div class="memories">
+    ${p.memories.map(x=>`
+     <button class="memory ${x===m?"selected":""}" onclick="chooseMemory('${x}')">${x}</button>
+    `).join("")}
+   </div>
+   <div class="detail-price">${money(p.price)}</div>
+   <button class="primary" onclick="addToCart()">Добавить в корзину</button>
   </div>
-  <div class="option-title">Объём памяти</div>
-  <div class="memories">
-   ${p.memories.map(x=>`
-    <button class="memory ${x===m?"selected":""}" onclick="chooseMemory('${x}')">${x}</button>`).join("")}
-  </div>
-  <div class="detail-price">${money(p.price)}</div>
-  <button class="primary" onclick="addToCart()">Добавить в корзину</button>
- </div>`;
+ `;
 }
 
 function chooseColor(name){
@@ -277,12 +443,11 @@ function chooseColor(name){
  save();
  renderDetail();
  renderProducts();
- renderCart()
 }
 
 function chooseMemory(name){
  selectedMemory[currentProduct.id]=name;
- renderDetail()
+ renderDetail();
 }
 
 function addToCart(){
@@ -290,50 +455,60 @@ function addToCart(){
  let color=colorName(p);
  let memory=selectedMemory[p.id]||p.memories[0];
  let item=cart.find(x=>x.id===p.id&&x.color===color&&x.memory===memory);
+
  if(item)item.qty++;
  else cart.push({id:p.id,color,memory,qty:1});
+
  save();
  updateCartCount();
  showPage("cart");
 }
 
 function updateCartCount(){
- document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)
+ document.getElementById("cartCount").textContent=
+ cart.reduce((s,x)=>s+x.qty,0);
 }
 
 function renderCart(){
  let root=document.getElementById("cartContent");
+
  if(!cart.length){
   root.innerHTML='<div class="empty"><b>Корзина пуста</b>Добавь сюда свой первый iPhone</div>';
-  return
+  return;
  }
+
  let total=0;
+
  root.innerHTML=cart.map((x,i)=>{
-  let p=getProduct(x.id),sum=p.price*x.qty;
+  let p=getProduct(x.id);
+  let sum=p.price*x.qty;
   total+=sum;
+
   return `
-  <div class="panel">
-   <div class="cart-row">
-    <div class="mini-photo">${imageHTML(p,x.color)}</div>
-    <div class="row-info">
-     <h3>${p.name}</h3>
-     <p>${x.color} · ${x.memory}</p>
-     <b>${money(sum)}</b>
-     <div class="qty">
-      <button onclick="changeQty(${i},-1)">−</button>
-      ${x.qty}
-      <button onclick="changeQty(${i},1)">+</button>
+   <div class="panel">
+    <div class="cart-row">
+     <div class="mini-photo">${imageHTML(p)}</div>
+     <div class="row-info">
+      <h3>${p.name}</h3>
+      <p>${x.color} · ${x.memory}</p>
+      <b>${money(sum)}</b>
+      <div class="qty">
+       <button onclick="changeQty(${i},-1)">−</button>
+       ${x.qty}
+       <button onclick="changeQty(${i},1)">+</button>
+      </div>
      </div>
+     <button class="remove" onclick="removeCart(${i})">Удалить</button>
     </div>
-    <button class="remove" onclick="removeCart(${i})">Удалить</button>
    </div>
-  </div>`
+  `;
  }).join("")+`
- <div class="panel">
-  <div class="section-title"><b>Итого</b><b>${money(total)}</b></div>
-  <br>
-  <button class="primary" onclick="showPage('checkout')">Оформить заказ</button>
- </div>`;
+  <div class="panel">
+   <div class="section-title"><b>Итого</b><b>${money(total)}</b></div>
+   <br>
+   <button class="primary" onclick="showPage('checkout')">Оформить заказ</button>
+  </div>
+ `;
 }
 
 function changeQty(i,d){
@@ -341,14 +516,14 @@ function changeQty(i,d){
  if(cart[i].qty<=0)cart.splice(i,1);
  save();
  updateCartCount();
- renderCart()
+ renderCart();
 }
 
 function removeCart(i){
  cart.splice(i,1);
  save();
  updateCartCount();
- renderCart()
+ renderCart();
 }
 
 function updateCities(){
@@ -356,32 +531,40 @@ function updateCities(){
  let cities=country==="Россия"
  ?["Москва","Санкт-Петербург","Казань","Екатеринбург","Новосибирск","Краснодар"]
  :["Минск","Брест","Гомель","Гродно","Витебск","Могилёв"];
- document.getElementById("city").innerHTML=cities.map(x=>`<option>${x}</option>`).join("");
+
+ document.getElementById("city").innerHTML=
+ cities.map(x=>`<option>${x}</option>`).join("");
 }
 
 function renderCheckout(){
  updateCities();
  let total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0);
+
  document.getElementById("checkoutSummary").innerHTML=`
- <div class="section-title">
-  <b>Товары: ${cart.reduce((s,x)=>s+x.qty,0)}</b>
-  <b>${money(total)}</b>
- </div>
- <p class="muted">Ожидаемая доставка: через 2 дня</p>`;
+  <div class="section-title">
+   <b>Товары: ${cart.reduce((s,x)=>s+x.qty,0)}</b>
+   <b>${money(total)}</b>
+  </div>
+  <p class="muted">Ожидаемая доставка: через 2 дня</p>
+ `;
 }
 
 function placeOrder(){
  if(!cart.length){
   showPage("cart");
-  return
+  return;
  }
+
  let name=document.getElementById("customer").value.trim();
  let phone=document.getElementById("phone").value.trim();
+
  if(!name||!phone){
   alert("Заполни имя и телефон");
-  return
+  return;
  }
+
  let now=Date.now();
+
  let o={
   id:now,
   date:now,
@@ -394,6 +577,7 @@ function placeOrder(){
   items:cart.map(x=>({...x})),
   total:cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0)
  };
+
  orders.unshift(o);
  cart=[];
  save();
@@ -404,65 +588,78 @@ function placeOrder(){
 
 function refreshArrivals(){
  orders.forEach(o=>{
-  if(Date.now()>=o.arrival)o.arrived=true
+  if(Date.now()>=o.arrival)o.arrived=true;
  });
- save()
+ save();
 }
 
 function showOrderTab(tab,el){
  orderTab=tab;
  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
- renderOrders()
+ renderOrders();
 }
 
 function renderOrders(){
  refreshArrivals();
+
  let list=orderTab==="active"?orders:completed;
  let root=document.getElementById("ordersContent");
+
  if(!list.length){
   root.innerHTML=`
-  <div class="empty">
-   <b>${orderTab==="active"?"Нет активных заказов":"Пока ничего нет"}</b>
-   Заказы появятся здесь
-  </div>`;
-  return
+   <div class="empty">
+    <b>${orderTab==="active"?"Нет активных заказов":"Пока ничего нет"}</b>
+    Заказы появятся здесь
+   </div>
+  `;
+  return;
  }
+
  root.innerHTML=list.map(o=>`
- <div class="panel">
-  <div class="section-title">
-   <b>Заказ №${String(o.id).slice(-6)}</b>
-   <span class="muted">${new Date(o.date).toLocaleDateString("ru-RU")}</span>
+  <div class="panel">
+   <div class="section-title">
+    <b>Заказ №${String(o.id).slice(-6)}</b>
+    <span class="muted">${new Date(o.date).toLocaleDateString("ru-RU")}</span>
+   </div>
+
+   ${o.items.map(x=>{
+    let p=getProduct(x.id);
+    return `
+     <div class="order-row" style="margin:12px 0">
+      <div class="mini-photo">${imageHTML(p)}</div>
+      <div class="row-info">
+       <h3>${p.name}</h3>
+       <p>${x.color} · ${x.memory}</p>
+       <p>Количество: ${x.qty}</p>
+      </div>
+     </div>
+    `;
+   }).join("")}
+
+   <p class="muted">${o.country}, ${o.city}<br>${o.pickup}</p>
+
+   <div class="section-title">
+    <b>Итого</b><b>${money(o.total)}</b>
+   </div>
+
+   <div class="status">
+    ${orderTab==="done"?"Заказ забран":o.arrived?"Заказ прибыл":"Ожидаемая доставка: "+new Date(o.arrival).toLocaleDateString("ru-RU")}
+   </div>
+
+   ${orderTab==="active"&&o.arrived?
+    `<button class="primary" onclick="completeOrder(${o.id})">Забрали</button>`:""}
   </div>
-  ${o.items.map(x=>{
-   let p=getProduct(x.id);
-   return `
-   <div class="order-row" style="margin:12px 0">
-    <div class="mini-photo">${imageHTML(p,x.color)}</div>
-    <div class="row-info">
-     <h3>${p.name}</h3>
-     <p>${x.color} · ${x.memory}</p>
-     <p>Количество: ${x.qty}</p>
-    </div>
-   </div>`
-  }).join("")}
-  <p class="muted">${o.country}, ${o.city}<br>${o.pickup}</p>
-  <div class="section-title">
-   <b>Итого</b><b>${money(o.total)}</b>
-  </div>
-  <div class="status">
-   ${orderTab==="done"?"Заказ забран":o.arrived?"Заказ прибыл":"Ожидаемая доставка: "+new Date(o.arrival).toLocaleDateString("ru-RU")}
-  </div>
-  ${orderTab==="active"&&o.arrived?`<button class="primary" onclick="completeOrder(${o.id})">Забрали</button>`:""}
- </div>`).join("");
+ `).join("");
 }
 
 function completeOrder(id){
  let i=orders.findIndex(o=>o.id===id);
  if(i<0)return;
+
  completed.unshift(orders.splice(i,1)[0]);
  save();
- renderOrders()
+ renderOrders();
 }
 
 renderProducts();
