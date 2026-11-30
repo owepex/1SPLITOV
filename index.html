@@ -120,6 +120,18 @@ h2{font-size:22px}
 .watch-hero p{font-size:13px;color:var(--muted);margin:0}
 .watch-photo{background:#f4f4f4}
 .watch-photo img{mix-blend-mode:multiply}
+
+/* IPAD */
+.ipad-hero{
+ padding:22px 19px;border-radius:22px;
+ background:linear-gradient(120deg,#243d65,#101c30);
+ border:1px solid #385575;margin-bottom:20px
+}
+.ipad-hero small{color:#9bcaff;letter-spacing:2px;font-weight:bold}
+.ipad-hero h1{font-size:29px;margin:10px 0 7px}
+.ipad-hero p{font-size:13px;color:var(--muted);margin:0}
+.ipad-photo{background:#0b1525}
+.ipad-photo img{object-fit:contain}
 @media(min-width:700px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
  .product-photo{height:240px}
@@ -169,6 +181,15 @@ h2{font-size:22px}
    <p>Умные часы Apple</p>
    <span class="category-link">Открыть каталог →</span>
   </button>
+
+  <button class="category-card" onclick="showPage('ipadCatalog')">
+   <div class="category-art">
+    <img src="https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-M5-hero-251015_big.jpg.large.jpg" alt="iPad Pro">
+   </div>
+   <h3>iPad</h3>
+   <p>Планшеты Apple</p>
+   <span class="category-link">Открыть каталог →</span>
+  </button>
  </div>
  <p class="menu-note">Выбери категорию, чтобы посмотреть доступные модели и цены.</p>
 </section>
@@ -213,6 +234,26 @@ h2{font-size:22px}
   <button class="chip" onclick="setWatchFilter('SE',this)">SE</button>
  </div>
  <div id="watchProducts" class="products"></div>
+</section>
+
+<!-- КАТАЛОГ IPAD -->
+<section id="ipadCatalog" class="page">
+ <button class="back" onclick="showPage('home')">← Главное меню</button>
+ <div class="ipad-hero">
+  <small>1 SPLIT IPAD</small>
+  <h1>iPad</h1>
+  <p>Современные планшеты Apple для работы, учёбы и творчества.</p>
+ </div>
+ <h2>Каталог iPad</h2>
+ <input id="ipadSearch" class="search" placeholder="Поиск iPad..." oninput="renderIpadProducts()">
+ <div class="filters">
+  <button class="chip active" onclick="setIpadFilter('Все',this)">Все</button>
+  <button class="chip" onclick="setIpadFilter('Pro',this)">Pro</button>
+  <button class="chip" onclick="setIpadFilter('Air',this)">Air</button>
+  <button class="chip" onclick="setIpadFilter('Обычный',this)">iPad</button>
+  <button class="chip" onclick="setIpadFilter('mini',this)">mini</button>
+ </div>
+ <div id="ipadProducts" class="products"></div>
 </section>
 
 <section id="detail" class="page">
@@ -322,9 +363,50 @@ const watchProductsData=[
  {id:32,name:"Apple Watch SE",price:6900,image:watchSE3,colors:[["Серый космос","#55565b"],["Серебристый","#c7c7c7"],["Золотой","#c9a58f"]],memories:["40 мм","44 мм"],type:"watch"}
 ];
 
+/* ФОТО IPAD */
+const ipadProM5Image="https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-M5-hero-251015_big.jpg.large.jpg";
+const ipadAirM4Image="https://www.apple.com/newsroom/images/2026/03/apple-introduces-ipad-air-with-m4/article/Apple-iPad-Air-M4-hero-260302_big.jpg.large.jpg";
+const ipadA16Image="https://www.apple.com/ipad-11/images/overview/hero/hero__d1b3b9f4z0uq_large.jpg";
+const ipadMiniA20Image="https://www.apple.com/newsroom/images/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/article/Apple-iPad-mini-A20-Pro-hero-261026_big.jpg.large.jpg";
+
+/* СОВРЕМЕННЫЕ IPAD */
+const ipadProductsData=[
+ {
+  id:40,name:"iPad Pro 11″ M5",price:75000,image:ipadProM5Image,type:"ipad",
+  colors:[["Чёрный космос","#252525"],["Серебристый","#c7c7c7"]],
+  memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]
+ },
+ {
+  id:41,name:"iPad Pro 13″ M5",price:95000,image:ipadProM5Image,type:"ipad",
+  colors:[["Чёрный космос","#252525"],["Серебристый","#c7c7c7"]],
+  memories:["256 ГБ","512 ГБ","1 ТБ","2 ТБ"]
+ },
+ {
+  id:42,name:"iPad Air 11″ M4",price:48000,image:ipadAirM4Image,type:"ipad",
+  colors:[["Голубой","#8dbbd7"],["Фиолетовый","#a99acb"],["Сияющая звезда","#e5dfd0"],["Космический серый","#777b83"]],
+  memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]
+ },
+ {
+  id:43,name:"iPad Air 13″ M4",price:62000,image:ipadAirM4Image,type:"ipad",
+  colors:[["Голубой","#8dbbd7"],["Фиолетовый","#a99acb"],["Сияющая звезда","#e5dfd0"],["Космический серый","#777b83"]],
+  memories:["128 ГБ","256 ГБ","512 ГБ","1 ТБ"]
+ },
+ {
+  id:44,name:"iPad 11″ A16",price:30000,image:ipadA16Image,type:"ipad",
+  colors:[["Синий","#668dbd"],["Розовый","#e4a8b8"],["Жёлтый","#e5d28c"],["Серебристый","#c7c7c7"]],
+  memories:["128 ГБ","256 ГБ","512 ГБ"]
+ },
+ {
+  id:45,name:"iPad mini A20 Pro",price:42000,image:ipadMiniA20Image,type:"ipad",
+  colors:[["Полночь","#30343d"],["Сияющая звезда","#e5dfd0"]],
+  memories:["128 ГБ","256 ГБ","512 ГБ"]
+ }
+];
+
 /* СОСТОЯНИЕ */
 let filter="Все";
 let watchFilter="Все";
+let ipadFilter="Все";
 let currentProduct=null;
 let selectedColor={},selectedMemory={};
 let previousPage="catalog";
@@ -344,7 +426,7 @@ function save(){
  localStorage.setItem("splitMemories",JSON.stringify(selectedMemory));
 }
 
-function allProducts(){return [...productsData,...watchProductsData]}
+function allProducts(){return [...productsData,...watchProductsData,...ipadProductsData]}
 function getProduct(id){return allProducts().find(p=>p.id===Number(id))}
 function colorName(p){return selectedColor[p.id]||p.colors[0][0]}
 function memoryName(p){return selectedMemory[p.id]||p.memories[0]}
@@ -370,6 +452,7 @@ function showPage(id){
  if(id==="orders")renderOrders();
  if(id==="checkout")renderCheckout();
  if(id==="watchCatalog")renderWatchProducts();
+ if(id==="ipadCatalog")renderIpadProducts();
  window.scrollTo(0,0);
 }
 function goBackFromDetail(){showPage(previousPage)}
@@ -419,11 +502,37 @@ function renderWatchProducts(){
  </article>`).join("");
 }
 
+/* IPAD */
+function setIpadFilter(f,el){
+ ipadFilter=f;
+ document.querySelectorAll("#ipadCatalog .chip").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ renderIpadProducts();
+}
+function renderIpadProducts(){
+ const q=(document.getElementById("ipadSearch")?.value||"").toLowerCase();
+ const list=ipadProductsData.filter(p=>{
+  let category="Обычный";
+  if(p.name.includes("Pro"))category="Pro";
+  else if(p.name.includes("Air"))category="Air";
+  else if(p.name.includes("mini"))category="mini";
+  return (ipadFilter==="Все"||category===ipadFilter)&&p.name.toLowerCase().includes(q);
+ });
+ document.getElementById("ipadProducts").innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-photo ipad-photo" onclick="openProduct(${p.id})">${imageHTML(p)}</div>
+  <h3>${p.name}</h3>
+  <div class="muted">${colorName(p)} · ${memoryName(p)}</div>
+  <div class="price">${money(getProductPrice(p,memoryName(p)))}</div>
+  <button class="primary" onclick="openProduct(${p.id})">Выбрать</button>
+ </article>`).join("");
+}
+
 /* КАРТОЧКА ТОВАРА */
 function openProduct(id){
  currentProduct=getProduct(id);
  if(!currentProduct)return;
- previousPage=currentProduct.type==="watch"?"watchCatalog":"catalog";
+ previousPage=currentProduct.type==="watch"?"watchCatalog":currentProduct.type==="ipad"?"ipadCatalog":"catalog";
  if(!selectedColor[id])selectedColor[id]=currentProduct.colors[0][0];
  if(!selectedMemory[id])selectedMemory[id]=currentProduct.memories[0];
  renderDetail();
@@ -434,11 +543,12 @@ function renderDetail(){
  const c=colorName(p);
  const m=memoryName(p);
  const isWatch=p.type==="watch";
+ const isIpad=p.type==="ipad";
  document.getElementById("detailContent").innerHTML=`
  <div class="detail">
-  <div class="detail-image ${isWatch?"watch-photo":""}">${imageHTML(p)}</div>
+  <div class="detail-image ${isWatch?"watch-photo":isIpad?"ipad-photo":""}">${imageHTML(p)}</div>
   <h2>${p.name}</h2>
-  <div class="muted">${isWatch?"Умные часы Apple":p.id===33?"Складной смартфон Apple":"Смартфон Apple"}</div>
+  <div class="muted">${isWatch?"Умные часы Apple":isIpad?"Планшет Apple":p.id===33?"Складной смартфон Apple":"Смартфон Apple"}</div>
   <div class="option-title">Цвет: ${c}</div>
   <div class="colors">
    ${p.colors.map(x=>`
@@ -458,11 +568,11 @@ function renderDetail(){
 }
 function chooseColor(name){
  selectedColor[currentProduct.id]=name;
- save();renderDetail();renderProducts();renderWatchProducts();renderCart();
+ save();renderDetail();renderProducts();renderWatchProducts();renderIpadProducts();renderCart();
 }
 function chooseMemory(name){
  selectedMemory[currentProduct.id]=name;
- save();renderDetail();renderProducts();renderWatchProducts();
+ save();renderDetail();renderProducts();renderWatchProducts();renderIpadProducts();
 }
 
 /* КОРЗИНА */
@@ -617,6 +727,7 @@ function completeOrder(id){
 /* ЗАПУСК */
 renderProducts();
 renderWatchProducts();
+renderIpadProducts();
 updateCartCount();
 updateCities();
 </script>
